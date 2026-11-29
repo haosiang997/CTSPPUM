@@ -25,6 +25,10 @@ Claude. Each Send button is a link to `web.whatsapp.com/send?phone=…&text=…`
    the new link. Load the `artifact-design` skill before any publish.
 3. **Tell the user what to do on the page**, briefly:
    - Drop `patient_list.xlsx` on step 1.
+   - Every message asks the patient to attend PAC (Level 3, Menara Selatan, 7:30 a.m.) on the
+     Friday before the surgery week, with the date filled in. Patients who attend can be
+     admitted 1 day before surgery instead of 2. It also says when to stop medications
+     (5 days before).
    - Rows with an Old Date get the 🔄 change-of-date script automatically; others get the
      standard admission script.
    - Pick the global language at the top; any row can be pinned to its own language.
@@ -36,8 +40,11 @@ Claude. Each Send button is a link to `web.whatsapp.com/send?phone=…&text=…`
 
 - Edit `assets/ctsppum-notifier.html`, then publish it to the same URL (pass `url` from
   another conversation; read the artifact first, as the Artifact tool requires).
-- Keep the date logic: `{{Date-2days}}` = ward admission, `{{Date-5days}}` = stop
-  antiplatelets / SGLT2i / anticoagulants, both computed from the NEW operation date.
+- Keep the date logic, all computed from the NEW operation date:
+  `{{PACDate}}` = Pre-Admission Clinic, always the Friday before the surgery week
+  (weeks run Monday to Sunday, so surgery 7–13/12 → PAC Fri 4/12);
+  `{{Date-2days}}` = ward admission; `{{Date-1days}}` = ward admission if they attend PAC; `{{Date-5days}}` = stop antiplatelets / SGLT2i /
+  anticoagulants.
 - Phone numbers are normalised to `60…` (Malaysia). Multiple numbers split on `/ , ;`.
 - The artifact frame blocks `window.open` for most viewers, so send buttons must stay real
   `<a href target="_blank">` links; refresh the href in the click handler so hand edits are sent.
