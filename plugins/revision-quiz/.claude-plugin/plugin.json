@@ -1,0 +1,8 @@
+{
+  "name": "revision-quiz",
+  "version": "1.0.0",
+  "description": "Write FRCS(CTh) exit-exam single-best-answer questions from a book chapter or guideline, referenced to the exact page, checked for duplicates, reviewed by you, then added to the Revision Quiz Bank artifact.",
+  "author": { "name": "Ong Hao Siang" },
+  "keywords": ["frcs", "cardiothoracic", "quiz", "revision", "artifact"],
+  "license": "UNLICENSED"
+}
