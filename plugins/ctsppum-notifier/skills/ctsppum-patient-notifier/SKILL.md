@@ -36,8 +36,13 @@ Claude. Each Send button is a link to `web.whatsapp.com/send?phone=…&text=…`
 
 - Edit `assets/ctsppum-notifier.html`, then publish it to the same URL (pass `url` from
   another conversation; read the artifact first, as the Artifact tool requires).
-- Keep the date logic: `{{Date-2days}}` = ward admission, `{{Date-5days}}` = stop
-  antiplatelets / SGLT2i / anticoagulants, both computed from the NEW operation date.
+- Keep the date logic, all computed from the NEW operation date: `{{Date-2days}}` = ward
+  admission, `{{Date-1days}}` = ward admission if the patient attends PAC, `{{PACDate}}` =
+  the Friday before the week of surgery, `{{Date-5days}}` = stop antiplatelets / SGLT2i /
+  anticoagulants.
+- The PAC clinic (Pre-Admission Clinic) is on Level 3, **Menara Timur**: bloods, X-ray and ECG
+  at 7:30 a.m., review at about 12 noon. Ward registration is a different place: the Level 1
+  counter in Menara Selatan, then Ward 6UA in Menara Utama. Keep the two apart in every language.
 - Phone numbers are normalised to `60…` (Malaysia). Multiple numbers split on `/ , ;`.
 - The artifact frame blocks `window.open` for most viewers, so send buttons must stay real
   `<a href target="_blank">` links; refresh the href in the click handler so hand edits are sent.
