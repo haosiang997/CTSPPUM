@@ -115,7 +115,7 @@ textarea#templateBox:focus { outline: none; border-color: var(--wa); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <header><div class="inner">
-  <h1>🏥 CTSPPUM Patient Notifier <span class="ver">v3.7</span></h1>
+  <h1>🏥 CTSPPUM Patient Notifier <span class="ver">v3.7.1</span></h1>
   <div class="sub">Cardiothoracic Surgery Unit · WhatsApp messages for admission and change-of-date · BM / EN / 中文</div>
 </div></header>
 
@@ -630,6 +630,19 @@ function refreshPreviews() {
     const ta = document.getElementById(`preview-${i}`);
     if (ta) ta.value = buildMessage(patients[i], i);
   }
+  updateSendLinks();
+}
+
+// Keep every Send / Alt. link pointing at the message as it reads NOW. The artifact frame
+// opens a link with the href it already has, so it must be current before the click.
+function updateSendLinks(only) {
+  patients.forEach((p, i) => {
+    if (only !== undefined && i !== only) return;
+    p.phones.forEach((_, pi) => {
+      const a = document.getElementById(`btn-${i}-${pi}`);
+      if (a) a.href = waUrl(i, pi);
+    });
+  });
 }
 
 function getPatientMessage(idx) {
@@ -640,6 +653,7 @@ function getPatientMessage(idx) {
 
 function onPatientMsgEdit(idx, value) {
   patientOverrides[idx] = value;
+  updateSendLinks(idx);
   const resetEl = document.getElementById(`reset-${idx}`);
   if (resetEl) resetEl.hidden = false;
 }
@@ -650,6 +664,7 @@ function resetPatientMsg(idx) {
   if (ta) ta.value = buildMessage(patients[idx], idx);
   const resetEl = document.getElementById(`reset-${idx}`);
   if (resetEl) resetEl.hidden = true;
+  updateSendLinks(idx);
 }
 
 // ── Excel parsing ────────────────────────────────────────────────────────────
