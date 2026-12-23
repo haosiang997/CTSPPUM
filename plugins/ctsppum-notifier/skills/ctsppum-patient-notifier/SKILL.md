@@ -27,6 +27,9 @@ Claude. Each Send button is a link to `web.whatsapp.com/send?phone=…&text=…`
    - Drop `patient_list.xlsx` on step 1.
    - Rows with an Old Date get the 🔄 change-of-date script automatically; others get the
      standard admission script.
+   - Each row has a **PAC / No PAC** switch (and "All with PAC" / "All no PAC" above the list).
+     No PAC gives the **Admission - no PAC** template (or "Change of date - no PAC" for
+     rescheduled rows): same message without the PAC paragraph, ward admission 2 days before.
    - Pick the global language at the top; any row can be pinned to its own language.
    - Edit the template or any single message before pressing Send / Alt.
 4. Never paste the patient list into the chat or into the artifact source. The Excel stays on
